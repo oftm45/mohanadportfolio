@@ -37,6 +37,7 @@ export type CardSwapProps = {
 export type CardSwapRef = {
   next: () => void;
   prev: () => void;
+  goTo: (index: number) => void;
 };
 
 export declare const Card: ForwardRefExoticComponent<

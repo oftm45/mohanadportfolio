@@ -74,7 +74,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-20 relative">
+    <section id="contact" className="py-14 md:py-16 relative scroll-mt-24">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div 
@@ -82,7 +82,7 @@ export const ContactSection = () => {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true, margin: "-100px" }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <div className="mb-4">
             <TextScrollTitle
@@ -118,10 +118,17 @@ export const ContactSection = () => {
                     className="glass p-4 rounded-lg border border-border/50 hover:border-primary/30 transition-smooth group"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3 rtl:space-x-reverse flex-1">
+                      <div className="flex items-center space-x-3 rtl:space-x-reverse flex-1 min-w-0">
                         <Mail className="w-5 h-5 text-accent flex-shrink-0" />
-                        <span className="text-foreground font-mono text-sm md:text-base break-all">
-                          {email}
+                        <span className="text-foreground font-mono text-xs sm:text-sm md:text-base break-words">
+                          {email.includes('@') ? (
+                            <>
+                              {email.split('@')[0]}
+                              <wbr />@{email.split('@')[1]}
+                            </>
+                          ) : (
+                            email
+                          )}
                         </span>
                       </div>
                       <Button

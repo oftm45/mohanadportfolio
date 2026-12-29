@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import { TextScrollTitle } from '@/components/ui/text-scroll-animation';
 
 export const AchievementsSection = () => (
-  <section id="achievements" className="py-20">
+  <section id="achievements" className="py-14 md:py-16 scroll-mt-24">
     <div className="container mx-auto px-6 max-w-5xl">
-      <div className="text-center mb-12">
+      <div className="text-center mb-10">
         <TextScrollTitle
           text="Achievements & Leadership"
           className="font-display text-4xl md:text-5xl text-foreground"

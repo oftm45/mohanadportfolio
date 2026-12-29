@@ -27,7 +27,7 @@ export const HeroSection = () => {
   const typingWords = ['Grade 12 STEM Innovator', 'AI, Robotics & IoT', 'FIRST Global Gold Medalist', 'ICSC Ambassador'];
 
   return (
-    <section ref={ref} id="hero" className="min-h-screen pt-28 pb-12 flex items-center justify-center relative overflow-hidden">
+    <section ref={ref} id="hero" className="min-h-screen pt-28 pb-12 flex items-center justify-center relative overflow-hidden scroll-mt-24">
       <motion.div 
         style={{}}
         className="container mx-auto px-6 text-center relative z-10"
@@ -54,12 +54,12 @@ export const HeroSection = () => {
             </div>
           </motion.div>
 
-          {/* Hero Text with Typing Effect */}
+          {/* Hero Text with high-contrast color and clean display */}
           <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-6 font-display text-primary"
+            transition={{ duration: 0.45 }}
+            className="mb-6 font-display text-accent"
           >
             <span className="sr-only">{t('heroTitle')}</span>
             <div aria-hidden="true" className="h-32 w-full md:h-40">
@@ -68,13 +68,17 @@ export const HeroSection = () => {
                 fontWeight={400}
                 fontSize={72}
                 letterSpacing={0}
+                color="hsl(345 78% 66%)"
+                accentColor="hsl(345 85% 80%)"
                 reveal="letter"
                 dashLength={4}
                 dashGap={2}
-                specks={15}
+                specks={12}
+                selection={false}
+                labels={false}
                 intro="none"
                 sweep
-                speed={1}
+                speed={1.2}
                 clickKick
                 guides={false}
               />

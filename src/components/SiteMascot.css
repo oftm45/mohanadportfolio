@@ -10,6 +10,9 @@
   transition: opacity 0.35s ease;
   will-change: transform;
 }
+.site-mascot * {
+  pointer-events: none;
+}
 .site-mascot.is-near { opacity: 0.25; }
 
 .site-mascot-box {

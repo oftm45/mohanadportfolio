@@ -9,9 +9,9 @@ const groups = [
 ];
 
 export const SkillsSection = () => (
-  <section id="skills" className="py-20">
+  <section id="skills" className="py-14 md:py-16 scroll-mt-24">
     <div className="container mx-auto px-6 max-w-6xl">
-      <div className="text-center mb-12">
+      <div className="text-center mb-10">
         <TextScrollTitle
           text="Skills"
           className="font-display text-4xl md:text-5xl text-foreground"

@@ -37,7 +37,7 @@ export const AboutSection = () => {
 
 
   return (
-    <section id="about" className="py-20 relative">
+    <section id="about" className="py-14 md:py-16 relative scroll-mt-24">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div 
@@ -45,7 +45,7 @@ export const AboutSection = () => {
           whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true, margin: "-100px" }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <div className="mb-4">
             <TextScrollTitle

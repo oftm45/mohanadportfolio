@@ -13,10 +13,10 @@ export const ProjectsSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section id="projects" ref={sectionRef} className="py-20 relative overflow-hidden">
+    <section id="projects" ref={sectionRef} className="py-14 md:py-16 relative overflow-hidden scroll-mt-24">
       <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
         {/* Centered Section Header */}
-        <div className="text-center mb-12 sm:mb-16 max-w-3xl mx-auto">
+        <div className="text-center mb-8 sm:mb-12 max-w-3xl mx-auto">
           <div>
             <TextScrollTitle
               text="Featured Projects"
@@ -35,13 +35,13 @@ export const ProjectsSection = () => {
               ref={swapRef}
               width={620}
               height={480}
-              cardDistance={60}
-              verticalDistance={70}
-              depth={85}
+              cardDistance={46}
+              verticalDistance={52}
+              depth={75}
               skewAmount={5}
-              visibleCards={4}
+              visibleCards={PROJECT_CARDS.length}
               delay={4500}
-              autoplay={true}
+              autoplay={false}
               pauseOnHover={true}
               draggable={true}
               speed={1.1}
@@ -76,7 +76,7 @@ export const ProjectsSection = () => {
                     </p>
 
                     {/* Description */}
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 sm:line-clamp-4 mb-4">
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed line-clamp-5 sm:line-clamp-6 mb-4">
                       {p.desc}
                     </p>
 
@@ -99,6 +99,7 @@ export const ProjectsSection = () => {
                       to={`/projects/${p.slug}`}
                       aria-label={`View details for ${p.title}`}
                       className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs sm:text-sm font-medium text-primary-foreground transition-all hover:shadow-[0_0_25px_hsl(var(--primary)/0.7)] hover:scale-105"
+                      onPointerDown={(e) => e.stopPropagation()}
                       onClick={(e) => e.stopPropagation()}
                     >
                       Explore Project <ArrowRight className="w-4 h-4" />
@@ -110,6 +111,7 @@ export const ProjectsSection = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-accent hover:underline px-3 py-1.5 rounded-full hover:bg-primary/10 transition-colors"
+                        onPointerDown={(e) => e.stopPropagation()}
                         onClick={(e) => e.stopPropagation()}
                       >
                         {p.link.label} <ExternalLink className="w-3.5 h-3.5" />
@@ -128,22 +130,31 @@ export const ProjectsSection = () => {
               size="icon"
               onClick={() => swapRef.current?.prev()}
               className="h-10 w-10 rounded-full border-primary/60 hover:bg-primary/20 text-foreground"
-              aria-label="Previous card"
+              aria-label="Previous project"
             >
               <ChevronLeft className="w-5 h-5" />
             </Button>
 
-            <div className="flex items-center gap-1.5">
-              {PROJECT_CARDS.map((_, i) => (
-                <span
-                  key={i}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    i === activeIndex
-                      ? 'w-6 bg-accent'
-                      : 'w-2 bg-primary/30'
-                  }`}
-                />
-              ))}
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-mono text-accent px-2.5 py-1 rounded-full bg-primary/15 border border-primary/40">
+                0{activeIndex + 1} / 0{PROJECT_CARDS.length}
+              </span>
+              <div className="flex items-center gap-1.5">
+                {PROJECT_CARDS.map((proj, i) => (
+                  <button
+                    key={proj.slug}
+                    type="button"
+                    onClick={() => swapRef.current?.goTo(i)}
+                    aria-label={`Show project ${i + 1}: ${proj.title}`}
+                    aria-pressed={i === activeIndex}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      i === activeIndex
+                        ? 'w-6 bg-accent'
+                        : 'w-2 bg-primary/30 hover:bg-primary/60'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
 
             <Button
@@ -151,7 +162,7 @@ export const ProjectsSection = () => {
               size="icon"
               onClick={() => swapRef.current?.next()}
               className="h-10 w-10 rounded-full border-primary/60 hover:bg-primary/20 text-foreground"
-              aria-label="Next card"
+              aria-label="Next project"
             >
               <ChevronRight className="w-5 h-5" />
             </Button>

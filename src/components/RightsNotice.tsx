@@ -23,21 +23,38 @@ export const RightsNotice = ({ owner, className = '' }: Props) => (
   </aside>
 );
 
-/** Shows the rights notice as a pop-up the first time (per page load) the returned element scrolls into view. */
+const DISMISS_KEY = 'rights_notice_dismissed';
+
+/** Shows the rights notice as a pop-up the first time (per session) the returned element scrolls into view. */
 export function useRightsToast<T extends Element>() {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    try {
+      if (sessionStorage.getItem(DISMISS_KEY) === '1') return;
+    } catch {
+      /* ignore */
+    }
+    const markDismissed = () => {
+      try {
+        sessionStorage.setItem(DISMISS_KEY, '1');
+      } catch {
+        /* ignore */
+      }
+    };
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
         toast(`© ${new Date().getFullYear()} ${OWNER} — All rights reserved`, {
+          id: 'portfolio-rights-notice',
           description: `All rights belong to the project owners. ${NOTICE}`,
           icon: <ShieldCheck className="h-5 w-5 text-accent" aria-hidden="true" />,
-          duration: 9000,
+          duration: 7000,
           closeButton: true,
+          onDismiss: markDismissed,
+          onAutoClose: markDismissed,
           className: '!border-primary/60 !shadow-[0_0_30px_hsl(var(--primary)/0.35)]',
         });
       },

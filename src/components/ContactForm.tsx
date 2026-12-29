@@ -123,7 +123,7 @@ export const ContactForm = () => {
           onChange={update('message')}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
-          placeholder="How can I help?"
+          placeholder="Tell me about the opportunity, collaboration, or project..."
           className={`flex w-full rounded-md border px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 md:text-sm resize-y ${fieldClass}`}
         />
         <div className="flex justify-between gap-2">

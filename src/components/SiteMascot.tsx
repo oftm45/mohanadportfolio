@@ -24,6 +24,7 @@ const SPOTS: Record<string, Spot> = {
   default: { side: 'right', size: 150, bottom: 0.03, say: 'Hi there!' },
 };
 const ORDER = ['hero', 'about', 'skills', 'projects', 'achievements', 'certificates', 'contact'];
+const HIDE_SECTIONS = new Set(['about', 'certificates', 'contact']);
 
 // Each trip uses one of these, never the same twice in a row.
 type Move = 'hop' | 'glide' | 'leap' | 'float' | 'teleport' | 'twirl';
@@ -47,19 +48,23 @@ function currentSpot(): string {
   if (inBand(document.querySelector('[data-mascot-hide]'), mid)) return 'hide';
   const footer = document.querySelector('footer');
   if (footer && footer.getBoundingClientRect().top < vh * 0.75) return 'footer';
-  for (const id of ORDER) if (inBand(document.getElementById(id), mid)) return id;
+  for (const id of ORDER) {
+    if (inBand(document.getElementById(id), mid)) {
+      return HIDE_SECTIONS.has(id) ? 'hide' : id;
+    }
+  }
   return 'default';
 }
 
 function layout(key: string, vw: number, vh: number) {
   const spot = SPOTS[key] ?? SPOTS.default;
   const mobile = vw < 768;
-  const h = mobile ? Math.min(118, Math.max(80, spot.size * 0.5)) : Math.min(spot.size, vh * 0.38);
+  const h = mobile ? Math.min(78, Math.max(60, spot.size * 0.35)) : Math.min(spot.size * 0.85, vh * 0.32);
   const s = h / BASE_H;
   const w = BASE_W * s;
-  const margin = mobile ? 6 : 20;
+  const margin = mobile ? 4 : 16;
   const x = spot.side === 'left' ? margin : vw - margin - w;
-  const y = vh - spot.bottom * vh;
+  const y = vh - (mobile ? 0.015 : spot.bottom) * vh;
   return { spot, mobile, h, w, s, x, y };
 }
 
@@ -89,6 +94,13 @@ export default function SiteMascot() {
   const [bubble, setBubble] = useState<Bubble | null>(null);
   const [talking, setTalking] = useState(false);
   const [near, setNear] = useState(false);
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem('site_mascot_hidden') === '1' || prefersReducedMotion();
+    } catch {
+      return false;
+    }
+  });
   const [colors] = useState(() => ({ ink: token('--foreground', '#F5F5F5'), paper: token('--background', '#000000') }));
 
   // Screen position (bottom-left corner of the character) and its size.
@@ -338,15 +350,36 @@ export default function SiteMascot() {
     };
   }, []);
 
-  if (!size.w) return null;
+  if (!size.w || dismissed) return null;
 
   const hidden = key === 'hide';
   // While hidden, keep facing the way it last arrived.
   const side: Side = hidden ? bubble?.side ?? 'right' : (SPOTS[key] ?? SPOTS.default).side;
   const mobile = size.w < 768;
 
+  const hideMascot = () => {
+    setDismissed(true);
+    try {
+      sessionStorage.setItem('site_mascot_hidden', '1');
+    } catch {
+      /* ignore */
+    }
+  };
+
   return (
-    <motion.div
+    <>
+      {!hidden && (
+        <button
+          type="button"
+          onClick={hideMascot}
+          aria-label="Hide animated mascot"
+          title="Hide animated character"
+          className="fixed bottom-2.5 right-2.5 z-[41] rounded-full border border-primary/40 bg-background/85 px-2.5 py-1 text-[11px] text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary hover:text-foreground"
+        >
+          Hide mascot ×
+        </button>
+      )}
+      <motion.div
       ref={rootRef}
       aria-hidden="true"
       data-side={side}
@@ -382,5 +415,6 @@ export default function SiteMascot() {
         </div>
       </motion.div>
     </motion.div>
+    </>
   );
 }

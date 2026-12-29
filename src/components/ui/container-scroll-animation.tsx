@@ -36,11 +36,11 @@ export const ContainerScroll = ({
 
   return (
     <div
-      className="h-[55rem] md:h-[75rem] flex items-center justify-center relative p-2 md:p-16"
+      className="h-[40rem] md:h-[58rem] flex items-center justify-center relative p-2 md:p-12"
       ref={containerRef}
     >
       <div
-        className="py-10 md:py-28 w-full relative"
+        className="py-6 md:py-16 w-full relative"
         style={{
           perspective: "1000px",
         }}
