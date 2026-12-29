@@ -1,16 +1,3 @@
-import agriShieldPrototype from '@/assets/agri-shield-prototype.webp';
-import afaqConcept from '@/assets/projects/afaq-3d.jpg';
-import novaCityConcept from '@/assets/projects/nova-city-3d.jpg';
-import teamSudanRobotConcept from '@/assets/projects/team-sudan-robot-3d.jpg';
-import smartGreenhouseConcept from '@/assets/projects/smart-greenhouse-3d.jpg';
-
-import siloModel from '@/assets/models/agri-shield-silo.glb.asset.json';
-import robotModel from '@/assets/models/team-sudan-robot.glb.asset.json';
-
-// Built by scripts/models/build-models.ts
-const SILO_MODEL_URL = siloModel.url;
-const ROBOT_MODEL_URL = robotModel.url;
-
 export type ProjectSection = {
   heading: string;
   paragraphs?: string[];
@@ -36,17 +23,6 @@ export type Project = {
   outcome?: string;
   team?: string;
   intro: string;
-  image?: { src: string; alt: string; caption: string; width: number; height: number };
-  /** Interactive 3D model (.glb) shown on the project page. */
-  model?: {
-    url: string;
-    title: string;
-    caption: string;
-    downloadName: string;
-    motion?: 'fan' | 'lift' | 'none';
-    camera?: [number, number, number];
-    target?: [number, number, number];
-  };
   sections: ProjectSection[];
 };
 
@@ -67,23 +43,6 @@ export const PROJECTS: Project[] = [
     outcome: 'Built a working off-grid solar prototype with automated fan ventilation, gas/climate alerts, and intrusion detection.',
     intro:
       'Post-harvest loss is one of the biggest threats to food security: millions of tonnes of grain are lost every year to poor storage and weak monitoring. Agri-Shield 4.0 is a "smart guard" that turns a traditional silo into a connected, self-protecting unit. It reads the climate and gases inside, ventilates on its own, protects the store against theft and lets farmers watch everything remotely — running entirely on solar power.',
-    image: {
-      src: agriShieldPrototype,
-      alt: 'Agri-Shield 4.0 prototype: model silo, solar panel, charge controller, relays, breadboard and ESP32 wired together',
-      caption: 'The working prototype: solar panel, charge controller, model silo with fan, relays, sensors and the ESP32.',
-      width: 858,
-      height: 1085,
-    },
-    model: {
-      url: SILO_MODEL_URL,
-      title: 'Agri-Shield 4.0 prototype',
-      caption:
-        '3D model of the Agri-Shield 4.0 prototype as built: model silo, fan unit, solar panel, charge controller, relays, breadboards with the ESP32, buzzer box and PIR sensor.',
-      downloadName: 'agri-shield-silo.glb',
-      motion: 'fan',
-      camera: [2.3, 2.9, 3.3],
-      target: [0, 0.25, 0],
-    },
     sections: [
       {
         heading: 'What it does',
@@ -173,13 +132,6 @@ export const PROJECTS: Project[] = [
     outcome: 'Designed a 6-module adaptive learning & academic-integrity architecture tailored for UAE and Arab curricula.',
     intro:
       'AFAQ is an AI learning system designed around the UAE and Arab school curriculum. It brings six parts together: a knowledge base of every textbook and exercise, a student assistant that explains lessons and finds weak points, a smart test generator, automatic scheduling, reminders, and dashboards for teachers and parents.',
-    image: {
-      src: afaqConcept,
-      alt: '3D concept visualization of AFAQ AI learning platform with floating dark glass tablets, STEM nodes, and AI assistant orb',
-      caption: '3D concept visualization of the AFAQ adaptive learning ecosystem.',
-      width: 1280,
-      height: 720,
-    },
     sections: [
       {
         heading: 'The six parts of AFAQ',
@@ -257,13 +209,6 @@ export const PROJECTS: Project[] = [
     team: 'Mohammed Taha and Mohanad Abubaker',
     intro:
       'The world is moving fast toward renewable energy, but solar and wind are not always available, which makes steady supply hard for big cities. NOVA City is our answer: a "hybrid terminal city" that produces electricity, drinking water and food from many clean sources, stores energy at several levels and is run by AI. It takes lessons from the UAE and applies them to Sudan.',
-    image: {
-      src: novaCityConcept,
-      alt: '3D isometric concept diorama of NOVA City combining solar arrays, wind turbines, pumped-hydro, green hydrogen dome, and smart greenhouses',
-      caption: '3D concept visualization of the NOVA City Energy–Water–Food hub.',
-      width: 1280,
-      height: 720,
-    },
     sections: [
       {
         heading: 'The idea',
@@ -358,21 +303,6 @@ export const PROJECTS: Project[] = [
     team: 'Team Sudan',
     intro:
       'Mohanad represented Sudan at the FIRST Global Challenge, an international robotics competition where national teams design, build and drive their own robots. Team Sudan won the Gold Medal for the Rajaâ Cherkaoui El Moursli Award for Courageous Achievement.',
-    image: {
-      src: teamSudanRobotConcept,
-      alt: '3D CAD-style concept render of Team Sudan competition robot showing aluminum chassis, mecanum wheels, and intake lift assembly',
-      caption: '3D concept render representing the competition drivetrain and intake assembly (interactive CAD model below).',
-      width: 1280,
-      height: 720,
-    },
-    model: {
-      url: ROBOT_MODEL_URL,
-      title: 'Team Sudan competition robot',
-      caption:
-        'The team’s full robot assembly from its SOLIDWORKS design: drivetrain, roller intake, top shooter wheels and frame.',
-      downloadName: 'team-sudan-robot.glb',
-      motion: 'none',
-    },
     sections: [
       {
         heading: 'The competition',
@@ -402,9 +332,7 @@ export const PROJECTS: Project[] = [
 export const getProject = (slug: string | undefined) => PROJECTS.find((p) => p.slug === slug);
 
 /** What a home-page card (and the "More projects" list) needs. */
-export type ProjectCard = Pick<Project, 'slug' | 'title' | 'subtitle' | 'desc' | 'tags' | 'link'> & {
-  cardImage: { src: string; alt: string; badge: string };
-};
+export type ProjectCard = Pick<Project, 'slug' | 'title' | 'subtitle' | 'desc' | 'tags' | 'link'>;
 
 /** Projects with their own hand-built page under /projects/<slug> (not rendered by ProjectPage). */
 const STANDALONE_PROJECT_CARDS: ProjectCard[] = [
@@ -414,28 +342,8 @@ const STANDALONE_PROJECT_CARDS: ProjectCard[] = [
     subtitle: '1st Place school project · ESP32 IoT build guide',
     desc: 'A self-monitoring greenhouse that reads temperature, humidity and soil moisture, waters the plants automatically through a relay-driven pump and streams live data over MQTT. Won 1st place at Manarat Al Sharjah School (2024–2025); the page is a full build guide with wiring and firmware.',
     tags: ['ESP32', 'IoT', 'DHT22', 'Soil Moisture', 'MQTT', 'Automation'],
-    cardImage: {
-      src: smartGreenhouseConcept,
-      alt: '3D cutaway concept render of Smart Greenhouse with ESP32 controller, sensors, and ventilation fan',
-      badge: '3D Concept',
-    },
   },
 ];
 
 /** Every project card shown on the site, in display order. */
-export const PROJECT_CARDS: ProjectCard[] = [
-  ...PROJECTS.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    subtitle: p.subtitle,
-    desc: p.desc,
-    tags: p.tags,
-    link: p.link,
-    cardImage: {
-      src: p.image!.src,
-      alt: p.image!.alt,
-      badge: p.slug === 'agri-shield' ? 'Prototype' : '3D Concept',
-    },
-  })),
-  ...STANDALONE_PROJECT_CARDS,
-];
+export const PROJECT_CARDS: ProjectCard[] = [...PROJECTS, ...STANDALONE_PROJECT_CARDS];

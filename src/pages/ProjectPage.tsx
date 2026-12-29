@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { getProject, PROJECT_CARDS, type Project, type ProjectSection } from '@/data/projects';
@@ -8,9 +8,6 @@ import { usePageMeta } from '@/lib/usePageMeta';
 import NotFound from './NotFound';
 
 const SITE = 'https://mohanadportfolio.lovable.app';
-
-// three.js is large, so the 3D viewer loads only on pages that have a model.
-const ModelViewer = lazy(() => import('@/components/ModelViewer'));
 
 const Section = ({ s }: { s: ProjectSection }) => (
   <section className="rounded-2xl border border-primary/40 bg-background/70 p-6 md:p-8">
@@ -89,7 +86,6 @@ const ProjectDetail = ({ project }: { project: Project }) => {
       keywords: project.keywords,
       url,
       author: { '@type': 'Person', name: 'Mohanad Abubaker', url: `${SITE}/` },
-      ...(project.image ? { image: `${SITE}${project.image.src}` } : {}),
     },
   });
 
@@ -155,29 +151,6 @@ const ProjectDetail = ({ project }: { project: Project }) => {
             </a>
           )}
         </header>
-
-        {project.model && (
-          <Suspense
-            fallback={<div className="mb-12 h-[420px] rounded-2xl border border-primary/50 sm:h-[520px]" aria-hidden="true" />}
-          >
-            <ModelViewer {...project.model} />
-          </Suspense>
-        )}
-
-        {project.image && (
-          <figure className="mb-12">
-            <img
-              src={project.image.src}
-              alt={project.image.alt}
-              width={project.image.width}
-              height={project.image.height}
-              loading="lazy"
-              decoding="async"
-              className="mx-auto max-h-[560px] w-auto rounded-2xl border border-primary/50"
-            />
-            <figcaption className="mt-3 text-center text-sm text-muted-foreground">{project.image.caption}</figcaption>
-          </figure>
-        )}
 
         <div className="space-y-6">
           {project.sections.map((s) => (
