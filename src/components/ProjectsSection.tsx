@@ -28,15 +28,15 @@ export const ProjectsSection = () => {
           </p>
         </div>
 
-        {/* 3D CardSwap View with Larger Dimensions */}
+        {/* 3D CardSwap View with Project Visuals */}
         <div className="flex flex-col items-center">
-          <div className="w-full h-[560px] sm:h-[640px] md:h-[690px] flex items-center justify-center my-3">
+          <div className="w-full h-[580px] sm:h-[660px] md:h-[710px] flex items-center justify-center my-2">
             <CardSwap
               ref={swapRef}
               width={620}
-              height={480}
+              height={520}
               cardDistance={46}
-              verticalDistance={52}
+              verticalDistance={48}
               depth={75}
               skewAmount={5}
               visibleCards={PROJECT_CARDS.length}
@@ -54,12 +54,12 @@ export const ProjectsSection = () => {
               {PROJECT_CARDS.map((p, i) => (
                 <Card
                   key={p.slug}
-                  className="p-6 sm:p-7 md:p-8 flex flex-col justify-between h-full bg-gradient-to-br from-[#1a060d] via-[#120308] to-[#080104] border border-primary/50 text-foreground shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+                  className="p-5 sm:p-6 md:p-7 flex flex-col justify-between h-full bg-gradient-to-br from-[#1a060d] via-[#120308] to-[#080104] border border-primary/50 text-foreground shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
                 >
-                  <div className="flex-1 flex flex-col">
+                  <div className="flex-1 flex flex-col min-h-0">
                     {/* Top bar */}
                     <div className="flex items-center justify-between gap-3 mb-3">
-                      <span className="rounded-full bg-primary/25 border border-primary/60 px-3.5 py-1 text-xs font-mono text-accent">
+                      <span className="rounded-full bg-primary/25 border border-primary/60 px-3 py-0.5 text-xs font-mono text-accent">
                         0{i + 1} / 0{PROJECT_CARDS.length}
                       </span>
                       <span className="text-xs text-muted-foreground font-mono uppercase tracking-wider">
@@ -67,25 +67,40 @@ export const ProjectsSection = () => {
                       </span>
                     </div>
 
+                    {/* Project 3D Preview Thumbnail */}
+                    <div className="relative h-32 sm:h-36 w-full rounded-xl overflow-hidden border border-primary/35 bg-black/60 mb-3.5 shrink-0">
+                      <img
+                        src={p.cardImage.src}
+                        alt={p.cardImage.alt}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute top-2 right-2 rounded-full bg-black/75 border border-primary/50 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-accent backdrop-blur-sm">
+                        {p.cardImage.badge}
+                      </span>
+                    </div>
+
                     {/* Title & Subtitle */}
-                    <h3 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground mb-1.5">
+                    <h3 className="font-display text-2xl sm:text-3xl text-foreground mb-1 leading-tight">
                       {p.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-accent mb-3 font-medium">
+                    <p className="text-xs sm:text-sm text-accent mb-2.5 font-medium">
                       {p.subtitle}
                     </p>
 
                     {/* Description */}
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed line-clamp-5 sm:line-clamp-6 mb-4">
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 sm:line-clamp-4 mb-3">
                       {p.desc}
                     </p>
 
                     {/* Tags */}
-                    <div className="flex flex-wrap gap-2 mb-4 mt-auto">
+                    <div className="flex flex-wrap gap-1.5 mb-2 mt-auto">
                       {p.tags.slice(0, 4).map((t) => (
                         <span
                           key={t}
-                          className="rounded-md bg-primary/20 border border-primary/40 px-2.5 py-1 text-xs text-foreground/90"
+                          className="rounded-md bg-primary/20 border border-primary/40 px-2 py-0.5 text-[11px] text-foreground/90"
                         >
                           {t}
                         </span>

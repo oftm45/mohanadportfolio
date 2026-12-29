@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { scrollToSection } from "@/lib/scrollToSection";
+import smartGreenhouseConcept from "@/assets/projects/smart-greenhouse-3d.jpg";
 
 const CANONICAL = "https://mohanadportfolio.lovable.app/projects/smart-greenhouse";
 const TITLE = "Smart Greenhouse: Arduino IoT Projects Guide (ESP32 + DHT22)";
@@ -53,6 +54,19 @@ const SmartGreenhouse = () => {
             data to an MQTT broker for remote dashboards and alerts.
           </p>
         </header>
+
+        <figure className="mb-10 overflow-hidden rounded-2xl border border-primary/40 bg-background/70">
+          <img
+            src={smartGreenhouseConcept}
+            alt="3D cutaway concept render of Smart Greenhouse with ESP32 controller, sensors, and ventilation fan"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto object-cover"
+          />
+          <figcaption className="px-4 py-3 text-xs text-muted-foreground border-t border-primary/25">
+            3D concept visualization of the ESP32 + DHT22 Smart Greenhouse architecture.
+          </figcaption>
+        </figure>
 
         <section className="prose prose-invert max-w-none space-y-6">
           <h2 className="text-2xl font-semibold mt-10 mb-3">Why this project</h2>

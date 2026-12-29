@@ -21,9 +21,9 @@ const translations = {
     dashboard: 'Dashboard',
     
     // Hero Section
-    heroTitle: "Hi, I'm Mohanad \n\n",
-    heroSubtitle: 'Programming & Web Development Enthusiast',
-    heroDescription: 'Grade 12 Advanced STEM student in the UAE (Class of 2027) building real-world solutions with Artificial Intelligence, Robotics and IoT. FIRST Global Gold Medalist with Team Sudan and Official ICSC Ambassador.',
+    heroTitle: "Hi, I'm Mohanad \n\n",
+    heroSubtitle: 'Mechatronics, Robotics & IoT Innovator',
+    heroDescription: 'Grade 12 Advanced STEM student in the UAE (Class of 2027) focused on Mechatronics — building real-world robotics, embedded IoT, and AI-enabled hardware systems. FIRST Global Gold Medalist with Team Sudan and Official ICSC Ambassador.',
     contactMe: 'Contact Me',
     
     // About Section
@@ -53,9 +53,9 @@ const translations = {
     // Skills & Interests
     skillsTitle: 'Skills & Interests',
     interests: 'Interests',
-    interestsValue: 'Programming , cyber security , vibe coding , Ai , web',
+    interestsValue: 'Mechatronics, Robotics, Embedded IoT, AI & Cybersecurity',
     technicalSkills: 'Technical Skills',
-    skillsValue: ' Python , C++ and vibe coding',
+    skillsValue: 'Python, C++, ESP32 & SOLIDWORKS',
     
     
     // Button actions

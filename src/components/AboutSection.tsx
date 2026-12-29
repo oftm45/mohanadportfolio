@@ -18,9 +18,9 @@ const itemVariants = {
 };
 
 const BIO = [
-  'I am a Grade 12 Advanced STEM student in the UAE (Class of 2027), passionate about building real-world solutions using Artificial Intelligence, Robotics and the Internet of Things (IoT).',
-  'I had the honor of representing Team Sudan at the FIRST Global Challenge, where we won the Gold Medal for the Rajaâ Cherkaoui El Moursli Award for Courageous Achievement. Alongside robotics, I serve as an Ambassador for the International Computer Science Competition (ICSC), encouraging students to explore competitive programming and computer science.',
-  'I look forward to pursuing higher education in Computer Science & AI and collaborating on innovative tech projects.',
+  'I am a Grade 12 Advanced STEM student in the UAE (Class of 2027), focused on Mechatronics, Robotics, and the Internet of Things (IoT) — bridging mechanical CAD, embedded electronics, and intelligent software.',
+  'I had the honor of representing Team Sudan at the FIRST Global Challenge, where we won the Gold Medal for the Rajaâ Cherkaoui El Moursli Award for Courageous Achievement. Alongside robotics, I serve as an Official Ambassador for the International Computer Science Competition (ICSC), encouraging students to explore competitive programming and engineering.',
+  'I look forward to pursuing higher education in Mechatronics Engineering and collaborating on robotics, autonomous systems, and real-world IoT solutions.',
 ];
 
 export const AboutSection = () => {

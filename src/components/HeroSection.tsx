@@ -24,7 +24,7 @@ export const HeroSection = () => {
     goToSection(sectionId);
   };
 
-  const typingWords = ['Grade 12 STEM Innovator', 'AI, Robotics & IoT', 'FIRST Global Gold Medalist', 'ICSC Ambassador'];
+  const typingWords = ['Mechatronics & Robotics', 'Embedded IoT & AI', 'Grade 12 STEM Innovator', 'FIRST Global Gold Medalist', 'ICSC Ambassador'];
 
   return (
     <section ref={ref} id="hero" className="min-h-screen pt-28 pb-12 flex items-center justify-center relative overflow-hidden scroll-mt-24">

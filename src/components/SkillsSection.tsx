@@ -3,9 +3,9 @@ import { Code2, Cpu, Target } from 'lucide-react';
 import { TextScrollTitle } from '@/components/ui/text-scroll-animation';
 
 const groups = [
-  { icon: Code2, title: 'Programming & Development', items: ['Python', 'C++', 'AI Prompt Engineering', 'AI-Assisted Development'] },
-  { icon: Cpu, title: 'IoT & Robotics', items: ['IoT Prototyping', 'Arduino / ESP32', 'Sensor Integration', 'Robotics Control', 'SOLIDWORKS'] },
-  { icon: Target, title: 'Focus Areas & Interests', items: ['Cybersecurity', 'Artificial Intelligence (AI)', 'Competitive Computer Science', 'Hardware Innovation'] },
+  { icon: Cpu, title: 'Mechatronics, IoT & Robotics', items: ['SOLIDWORKS CAD', 'Robotics Control', 'Arduino / ESP32', 'IoT Prototyping', 'Sensor Integration'] },
+  { icon: Code2, title: 'Programming & AI Systems', items: ['Python', 'C++', 'AI-Assisted Development', 'AI Prompt Engineering'] },
+  { icon: Target, title: 'Focus Areas & Engineering', items: ['Mechatronics Engineering', 'Hardware Innovation', 'Artificial Intelligence (AI)', 'Competitive Computer Science', 'Cybersecurity'] },
 ];
 
 export const SkillsSection = () => (
