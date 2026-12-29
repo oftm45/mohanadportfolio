@@ -31,6 +31,9 @@ export type Project = {
   metaDescription: string;
   keywords: string;
   status: string;
+  role?: string;
+  year?: string;
+  outcome?: string;
   team?: string;
   intro: string;
   image?: { src: string; alt: string; caption: string; width: number; height: number };
@@ -59,6 +62,9 @@ export const PROJECTS: Project[] = [
       'Agri-Shield 4.0 is a solar-powered ESP32 IoT system that protects grain silos: it monitors temperature, humidity and gases, ventilates automatically and alerts farmers to intruders.',
     keywords: 'esp32 iot project, smart silo, grain storage, post-harvest loss, solar iot, food security',
     status: 'Working prototype with a live demo',
+    role: 'Lead Hardware & Firmware Developer (ESP32, sensor integration, solar power & relay control)',
+    year: '2025 – 2026',
+    outcome: 'Built a working off-grid solar prototype with automated fan ventilation, gas/climate alerts, and intrusion detection.',
     intro:
       'Post-harvest loss is one of the biggest threats to food security: millions of tonnes of grain are lost every year to poor storage and weak monitoring. Agri-Shield 4.0 is a "smart guard" that turns a traditional silo into a connected, self-protecting unit. It reads the climate and gases inside, ventilates on its own, protects the store against theft and lets farmers watch everything remotely — running entirely on solar power.',
     image: {
@@ -162,6 +168,9 @@ export const PROJECTS: Project[] = [
       'AFAQ is an AI education platform built around the UAE and Arab school curriculum, with a student assistant, smart quiz generator, adaptive learning paths and dashboards for teachers and parents.',
     keywords: 'ai education, uae curriculum, adaptive learning, ai tutor, quiz generator, edtech',
     status: 'Platform design and planning',
+    role: 'Platform Architect & AI System Designer',
+    year: '2025 – 2026',
+    outcome: 'Designed a 6-module adaptive learning & academic-integrity architecture tailored for UAE and Arab curricula.',
     intro:
       'AFAQ is an AI learning system designed around the UAE and Arab school curriculum. It brings six parts together: a knowledge base of every textbook and exercise, a student assistant that explains lessons and finds weak points, a smart test generator, automatic scheduling, reminders, and dashboards for teachers and parents.',
     image: {
@@ -242,6 +251,9 @@ export const PROJECTS: Project[] = [
       'NOVA City is a sustainable city concept for Sudan, inspired by UAE projects like Masdar and Hatta, combining solar, wind, hydro, geothermal and green hydrogen with desalination, smart farming and AI.',
     keywords: 'hybrid renewable energy, green hydrogen, sustainable city, sudan, uae, water energy food nexus',
     status: 'Research concept',
+    role: 'Co-Designer & Systems Engineer',
+    year: '2025',
+    outcome: 'Engineered an Energy–Water–Food hybrid city concept adapting UAE sustainability models for Sudan.',
     team: 'Mohammed Taha and Mohanad Abubaker',
     intro:
       'The world is moving fast toward renewable energy, but solar and wind are not always available, which makes steady supply hard for big cities. NOVA City is our answer: a "hybrid terminal city" that produces electricity, drinking water and food from many clean sources, stores energy at several levels and is run by AI. It takes lessons from the UAE and applies them to Sudan.',
@@ -340,6 +352,9 @@ export const PROJECTS: Project[] = [
       'An interactive 3D model of Team Sudan’s FIRST Global Challenge robot, from the team’s own CAD design. Team Sudan won the Gold Medal for the Rajaâ Cherkaoui El Moursli Award for Courageous Achievement.',
     keywords: 'first global challenge, team sudan, robotics competition, competition robot, 3d robot model, robot cad',
     status: 'Competed at the FIRST Global Challenge',
+    role: 'Team Member — SOLIDWORKS 3D CAD modeling, structural optimization, robot mechanics & control logic',
+    year: 'May 2026 – Present',
+    outcome: 'Won Gold Medal for the Rajaâ Cherkaoui El Moursli Award for Courageous Achievement with Team Sudan.',
     team: 'Team Sudan',
     intro:
       'Mohanad represented Sudan at the FIRST Global Challenge, an international robotics competition where national teams design, build and drive their own robots. Team Sudan won the Gold Medal for the Rajaâ Cherkaoui El Moursli Award for Courageous Achievement.',

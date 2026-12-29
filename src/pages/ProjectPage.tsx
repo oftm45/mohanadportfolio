@@ -112,15 +112,30 @@ const ProjectDetail = ({ project }: { project: Project }) => {
           <p className="text-sm uppercase tracking-widest text-accent mb-3">{project.subtitle}</p>
           <h1 className="font-display text-5xl md:text-7xl leading-none mb-6">{project.title}</h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-6">{project.intro}</p>
-          <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm mb-6">
+          <dl className="grid sm:grid-cols-2 gap-3 rounded-2xl border border-primary/40 bg-background/70 p-5 text-sm mb-6">
             <div>
-              <dt className="inline text-accent">Status: </dt>
-              <dd className="inline text-foreground">{project.status}</dd>
+              <dt className="text-xs uppercase tracking-wider text-accent mb-0.5">Status</dt>
+              <dd className="text-foreground">{project.status}</dd>
             </div>
             <div>
-              <dt className="inline text-accent">Team: </dt>
-              <dd className="inline text-foreground">{project.team ?? 'Mohanad Abubaker'}</dd>
+              <dt className="text-xs uppercase tracking-wider text-accent mb-0.5">Team{project.year ? ' · Timeline' : ''}</dt>
+              <dd className="text-foreground">
+                {project.team ?? 'Mohanad Abubaker'}
+                {project.year ? ` · ${project.year}` : ''}
+              </dd>
             </div>
+            {project.role && (
+              <div className="sm:col-span-2">
+                <dt className="text-xs uppercase tracking-wider text-accent mb-0.5">My Role</dt>
+                <dd className="text-foreground">{project.role}</dd>
+              </div>
+            )}
+            {project.outcome && (
+              <div className="sm:col-span-2">
+                <dt className="text-xs uppercase tracking-wider text-accent mb-0.5">Outcome &amp; Evidence</dt>
+                <dd className="text-foreground">{project.outcome}</dd>
+              </div>
+            )}
           </dl>
           <div className="flex flex-wrap gap-2 mb-6">
             {project.tags.map((t) => (

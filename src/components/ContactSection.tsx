@@ -12,7 +12,8 @@ import {
   Check,
   ExternalLink,
   Send,
-  X
+  X,
+  FileDown
 } from 'lucide-react';
 import { ContactForm } from '@/components/ContactForm';
 import { TextScrollTitle } from '@/components/ui/text-scroll-animation';
@@ -219,7 +220,7 @@ export const ContactSection = () => {
           className="max-w-6xl mx-auto mt-12"
         >
           {!formOpen && (
-            <div className="flex justify-center">
+            <div className="flex flex-wrap justify-center gap-4">
               <Button
                 size="lg"
                 onClick={() => setFormOpen(true)}
@@ -228,6 +229,16 @@ export const ContactSection = () => {
                 className="h-14 px-10 text-lg bg-primary text-primary-foreground hover:bg-primary/85 hover:shadow-[0_0_30px_hsl(var(--primary)/0.55)] transition-smooth"
               >
                 <Send className="mr-2 h-5 w-5" /> Send me a message
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="h-14 px-8 text-lg border-primary/60 text-foreground hover:bg-primary/15 transition-smooth"
+              >
+                <a href="/Mohanad-Abubaker-CV.pdf" download="Mohanad-Abubaker-CV.pdf">
+                  <FileDown className="mr-2 h-5 w-5" /> Download CV (PDF)
+                </a>
               </Button>
             </div>
           )}

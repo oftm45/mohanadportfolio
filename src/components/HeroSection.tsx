@@ -2,7 +2,7 @@ import { scrollToSection as goToSection } from '@/lib/scrollToSection';
 import TextType from '@/components/ui/text-type/TextType';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
-import { ArrowDown, Mail } from 'lucide-react';
+import { ArrowDown, Mail, FileDown } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import TechText from '@/components/ui/TechText';
@@ -124,6 +124,16 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
           >
+            <Button
+              asChild
+              size="lg"
+              className="min-w-[200px] bg-primary text-primary-foreground hover:bg-primary/85 hover:shadow-[0_0_25px_hsl(var(--primary)/0.6)] transition-smooth"
+            >
+              <a href="/Mohanad-Abubaker-CV.pdf" download="Mohanad-Abubaker-CV.pdf">
+                <FileDown className="w-5 h-5 mr-2" />
+                Download CV
+              </a>
+            </Button>
             <Button
               onClick={() => scrollToSection('contact')}
               variant="outline"

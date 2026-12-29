@@ -31,7 +31,7 @@ const translations = {
     aboutSubtitle: 'Getting to know me',
     personalInfo: 'Personal Information',
     fullName: 'Full Name',
-    nameValue: 'Mohanad Abubaker Osman',
+    nameValue: 'Mohanad Abubaker Abdullah',
     nationality: 'Nationality',
     nationalityValue: 'Sudan (Based in Sharjah, UAE)',
     age: 'Age',
