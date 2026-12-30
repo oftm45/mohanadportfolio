@@ -6,3 +6,5 @@
 - [ ] Project photos for AFAQ and NOVA City (waiting on pictures from the user)
 - [x] Interactive 3D models (.glb) of the Agri-Shield silo and the Team Sudan robot on their project pages
 - [x] Replace the robot concept with the team's real CAD model
+
+- [ ] Remove the CV file and both download buttons; restore the 3D project card stack and verify desktop/mobile interactions.

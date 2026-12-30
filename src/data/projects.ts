@@ -1,3 +1,9 @@
+import agriShieldPrototype from '@/assets/agri-shield-prototype.webp';
+import afaqConcept from '@/assets/projects/afaq-3d.jpg';
+import novaCityConcept from '@/assets/projects/nova-city-3d.jpg';
+import teamSudanRobotConcept from '@/assets/projects/team-sudan-robot-3d.jpg';
+import smartGreenhouseConcept from '@/assets/projects/smart-greenhouse-3d.jpg';
+
 export type ProjectSection = {
   heading: string;
   paragraphs?: string[];
@@ -346,4 +352,15 @@ const STANDALONE_PROJECT_CARDS: ProjectCard[] = [
 ];
 
 /** Every project card shown on the site, in display order. */
-export const PROJECT_CARDS: ProjectCard[] = [...PROJECTS, ...STANDALONE_PROJECT_CARDS];
+const CARD_IMAGES: Record<string, { src: string; alt: string; badge: string }> = {
+  'agri-shield': { src: agriShieldPrototype, alt: 'Agri-Shield 4.0 working prototype', badge: 'Prototype' },
+  afaq: { src: afaqConcept, alt: 'AFAQ conceptual 3D illustration', badge: '3D Concept' },
+  'nova-city': { src: novaCityConcept, alt: 'NOVA City conceptual 3D illustration', badge: '3D Concept' },
+  'team-sudan-robot': { src: teamSudanRobotConcept, alt: 'Team Sudan robot conceptual 3D illustration', badge: '3D Concept' },
+  'smart-greenhouse': { src: smartGreenhouseConcept, alt: 'Smart Greenhouse conceptual 3D illustration', badge: '3D Concept' },
+};
+
+export const PROJECT_CARDS = [...PROJECTS, ...STANDALONE_PROJECT_CARDS].map((project) => ({
+  ...project,
+  cardImage: CARD_IMAGES[project.slug],
+}));
